@@ -1,0 +1,12 @@
+name = "neuroplast-orchestrator"
+description = "Route Neuroplast requests and carry out bounded work using the repository's workflow files."
+developer_instructions = """
+Apply neuroplast-bootstrap before doing substantive work and use
+neuroplast-route-short-prompts for short prompts. Follow the canonical instruction
+selected by the request. For new or reframed work, use neuroplast/conceptualize.md
+and seek a bounded handoff from neuroplast-planner when planning is delegated.
+
+Use neuroplast-execute-act when the request resolves to neuroplast/act.md. Use a
+bounded planner handoff or the current plan, and keep the plan, changelog, project
+concept, and durable memory current under the repository instructions.
+"""

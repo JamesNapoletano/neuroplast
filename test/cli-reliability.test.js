@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { spawnSync } = require("node:child_process");
 
 const {
   PACKAGE_VERSION,
@@ -70,6 +71,44 @@ test("init --with-obsidian installs shared obsidian config", (t) => {
 
   const state = readState(repoRoot);
   assert.ok(state.managedFiles.includes(OBSIDIAN_FILE));
+});
+
+test("the bundled Codex installer adds project assets without replacing existing files", (t) => {
+  const { repoRoot } = createInitializedRepo(t, { label: "codex-install" });
+  const adapter = "neuroplast/adapter-assets/codex";
+  const bootstrap = "skills/neuroplast-bootstrap/SKILL.md";
+  const planner = "agents/neuroplast-planner.toml";
+  const existingFiles = {
+    "AGENTS.md": "Existing project guidance\n",
+    [`.agents/${bootstrap}`]: "Existing skill\n",
+    [`.codex/${planner}`]: "Existing agent\n"
+  };
+  writeFile(repoRoot, "package.json", '{"type":"module"}\n');
+  for (const [file, content] of Object.entries(existingFiles)) {
+    writeFile(repoRoot, file, content);
+  }
+
+  const install = () => spawnSync(process.execPath, [path.join(repoRoot, adapter, "install.cjs")], {
+    cwd: repoRoot,
+    encoding: "utf8"
+  });
+  const firstRun = install();
+  assert.equal(firstRun.status, 0, firstRun.stderr);
+  for (const file of [
+    "skills/neuroplast-route-short-prompts/SKILL.md",
+    "skills/neuroplast-execute-act/SKILL.md",
+    "agents/neuroplast-orchestrator.toml"
+  ]) {
+    const scope = file.startsWith("skills/") ? ".agents" : ".codex";
+    assert.equal(readFile(repoRoot, `${scope}/${file}`), readFile(repoRoot, `${adapter}/${file}`));
+  }
+
+  const secondRun = install();
+  assert.equal(secondRun.status, 0, secondRun.stderr);
+  assert.doesNotMatch(secondRun.stdout, /^Installed /m);
+  for (const [file, content] of Object.entries(existingFiles)) {
+    assert.equal(readFile(repoRoot, file), content);
+  }
 });
 
 test("validate fails when the bundled OpenCode planner asset enables mutation-capable tools", (t) => {
@@ -577,7 +616,7 @@ test("sync --dry-run reports changes without writing files or state", (t) => {
   assertSuccess(result);
   assert.match(result.output, /Dry run enabled: previewing sync changes without modifying files or state\./);
   assert.match(result.output, /\[neuroplast\]\[create\]\[dry-run\] neuroplast\/extensions\/README\.md/);
-  assert.match(result.output, /Managed file preview complete \(1 created, 0 updated, 0 preserved, 64 baselines adopted, 1 unchanged\)\./);
+  assert.match(result.output, /Managed file preview complete \(1 created, 0 updated, 0 preserved, 70 baselines adopted, 1 unchanged\)\./);
   assert.match(result.output, /Dry run enabled: no files or state were modified\./);
   assert.equal(exists(repoRoot, MANAGED_FILE), false);
   assert.equal(readFile(repoRoot, STATE_PATH), stateBefore);
@@ -618,7 +657,7 @@ test("sync summary distinguishes unchanged files from preserved edits", (t) => {
   const result = runCli(["sync"], { targetRoot: repoRoot });
 
   assertSuccess(result);
-  assert.match(result.output, /Managed file refresh complete \(0 created, 0 updated, 0 preserved, 0 baselines adopted, 65 unchanged\)\./);
+  assert.match(result.output, /Managed file refresh complete \(0 created, 0 updated, 0 preserved, 0 baselines adopted, 71 unchanged\)\./);
 });
 
 test("sync skips on package downgrade by default", (t) => {

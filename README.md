@@ -107,6 +107,16 @@ Neuroplast now also supports an explicit active-plan pointer at `neuroplast/plan
 
 `init` also runs `sync` after file bootstrap so new package migrations are applied once per version.
 
+## Use Neuroplast in Codex
+
+After initializing or syncing with a Neuroplast version that includes the Codex adapter, run this from the repository root:
+
+```sh
+node neuroplast/adapter-assets/codex/install.cjs
+```
+
+The installer adds repository guidance, the three Neuroplast skills, and the planner and orchestrator agents while preserving existing files. Open a new Codex session in the project. If you already use Neuroplast in Claude Code, Codex also offers a built-in import. [Neuroplast Codex setup guide](neuroplast/adapters/codex.md) · [OpenAI import guide](https://learn.chatgpt.com/docs/import)
+
 ## First Successful Loop
 
 After `npx neuroplast init`, you can open `neuroplast/README.md` for a practical overview, then read these canonical files in order before doing any real work:
@@ -316,7 +326,7 @@ Current wrapper expectations:
 | OpenCode | Documentation-only | File reads and writes; terminal access may vary by runtime | Guide stays aligned with the contract but is not yet maintained as a separately verified proof path. |
 | Claude Code | Documentation-only | File reads and writes; tool permissions may vary; terminal usually available | Use the same file contract and recordkeeping path as the terminal proof. |
 | Cursor | Documentation-only | File reads and writes; editor automation may vary | Treat editor assistance as convenience, not workflow authority. |
-| Codex CLI | Documentation-only | File reads and writes; terminal access usually available | Thin wrapper over the same routing contract, but not yet a separately rerun proof path. |
+| Codex desktop and CLI | Project installer and import guide | File reads and writes subject to Codex permissions | See the [Codex guide](neuroplast/adapters/codex.md) for repository setup and Claude Code import. |
 | Windsurf | Documentation-only | File reads and writes; runtime capabilities may vary by mode | Fall back to the file contract when tool support is partial. |
 | VS Code + Copilot | Documentation-only | File reads and writes; terminal availability depends on local setup | Keep the workflow grounded in files rather than editor chat state. |
 

@@ -1751,6 +1751,15 @@ entries:
       origin: learning-migration
       method: captured-during-work-cycle
     updated_at: "2026-06-05T15:24:50Z"
+  - id: adapter-import-preserves-native-discovery-and-permissions
+    status: active
+    confidence: 0.95
+    title: Use host-native discovery paths for adapter imports
+    note: Package portable skill prose and translate agent metadata into the receiving host’s discovery format. Test first and repeat installs in a clean checkout and with customized files already present. Document planner instructions and runtime permission enforcement independently because a host may make subagents inherit the parent session’s permissions.
+    provenance:
+      origin: work-cycle
+      method: captured-during-work-cycle
+    updated_at: "2026-11-20T14:44:36Z"
 scope:
   root: .
-updated_at: "2026-06-30T17:58:37Z"
+updated_at: "2026-11-20T14:44:36Z"

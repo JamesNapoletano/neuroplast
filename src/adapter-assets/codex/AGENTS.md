@@ -1,6 +1,6 @@
 # Neuroplast Codex Bootstrap
 
-Use this file as a copy/paste-ready Codex-style repository instruction asset.
+Use this file as Codex repository guidance. The [Codex setup guide](neuroplast/adapters/codex.md) covers installing the Neuroplast skills and agents.
 
 ## Startup Contract
 Before executing any request in this repository:

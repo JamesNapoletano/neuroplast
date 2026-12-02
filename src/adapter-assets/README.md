@@ -10,6 +10,7 @@ These files are copy/paste-ready operational assets for AI tools that support st
 ## Structure
 - `shared/neuroplast-bootstrap.md` — canonical startup and routing bootstrap shared by all adapter assets.
 - `codex/AGENTS.md` — copy/paste-ready Codex-style repository instruction asset.
+- `codex/install.cjs` — project-local setup for Codex. Installs `AGENTS.md`, `codex/skills/`, and `codex/agents/` into Codex's discovery paths. See the [Codex setup guide](../adapters/codex.md).
 - `claude-code/CLAUDE.md` — copy/paste-ready Claude Code project instruction asset.
 - `opencode/skills/<skill-name>/SKILL.md` — copy/paste-ready OpenCode skills using the folder-per-skill layout.
 - `opencode/agents/*.md` — thin OpenCode agents that invoke the Neuroplast skills reliably.

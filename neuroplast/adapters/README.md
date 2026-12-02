@@ -25,7 +25,7 @@ Copy/paste-ready operational assets live separately under `neuroplast/adapter-as
 | OpenCode | Documentation-only | File reads and writes; terminal access may vary by runtime | Contract-aligned guide, not yet a separately verified proof path. |
 | Claude Code | Documentation-only | File reads and writes; tool permissions may vary; terminal usually available | Contract-aligned guide, not yet a separately verified proof path. |
 | Cursor | Documentation-only | File reads and writes; editor automation may vary | Contract-aligned guide, not yet a separately verified proof path. |
-| Codex CLI | Documentation-only | File reads and writes; terminal access usually available | Thin wrapper over the same routing contract, but not yet maintained as a separately rerun proof path. |
+| Codex desktop and CLI | Project installer and import guide | File reads and writes subject to Codex permissions | See the [Codex guide](codex.md) for repository setup and Claude Code import. |
 | Windsurf | Documentation-only | File reads and writes; runtime capabilities may vary by mode | Contract-aligned guide, not yet a separately verified proof path. |
 | VS Code + Copilot | Documentation-only | File reads and writes; terminal availability depends on local setup | Contract-aligned guide, not yet a separately verified proof path. |
 

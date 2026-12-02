@@ -138,6 +138,9 @@ src/adapters/terminal.md               → ./neuroplast/adapters/terminal.md
 src/adapter-assets/README.md → ./neuroplast/adapter-assets/README.md
 src/adapter-assets/shared/neuroplast-bootstrap.md → ./neuroplast/adapter-assets/shared/neuroplast-bootstrap.md
 src/adapter-assets/codex/AGENTS.md → ./neuroplast/adapter-assets/codex/AGENTS.md
+src/adapter-assets/codex/install.cjs → ./neuroplast/adapter-assets/codex/install.cjs
+src/adapter-assets/codex/agents/*.toml → ./neuroplast/adapter-assets/codex/agents/*.toml
+src/adapter-assets/codex/skills/*/SKILL.md → ./neuroplast/adapter-assets/codex/skills/*/SKILL.md
 src/adapter-assets/claude-code/CLAUDE.md → ./neuroplast/adapter-assets/claude-code/CLAUDE.md
 src/adapter-assets/claude-code/install-plugin.js → ./neuroplast/adapter-assets/claude-code/install-plugin.js
 src/adapter-assets/claude-code/.claude-plugin/marketplace.json → ./neuroplast/adapter-assets/claude-code/.claude-plugin/marketplace.json
@@ -318,6 +321,7 @@ Neuroplast's portability model is centered on the `/neuroplast/` filesystem cont
 - Environment-specific guidance should remain optional and must not override the core workflow contract.
 - Optional bundled environment guides live under `neuroplast/adapters/` and mirror source docs under `src/adapters/`.
 - Copy/paste-ready bundled adapter bootstrap assets live under `neuroplast/adapter-assets/` and mirror source assets under `src/adapter-assets/`.
+- The optional Codex installer at `neuroplast/adapter-assets/codex/install.cjs` copies `AGENTS.md`, the Neuroplast skills, and the custom agent TOML files into project-local Codex discovery paths. It preserves existing destination files and uses the same workflow and routing files as the other adapters.
 - A Claude Code installable plugin lives at `src/adapter-assets/claude-code/plugin/` (source) and `neuroplast/adapter-assets/claude-code/plugin/` (installed). It packages the bootstrap skill, routing skill, execute-act skill, orchestrator agent, planner agent, and a `UserPromptSubmit` enforcement hook (`hooks/hooks.json` → `hooks/neuroplast-gate.js`) so Claude Code users can install Neuroplast workflow support without manual file copying. The gate hook injects the mandatory startup sequence and canonical short-prompt routing into context on every prompt, making the contract harness-enforced rather than relying on advisory `CLAUDE.md` text alone (which the model can skip on tasks that look trivial). Plugin files and the corresponding adapter assets must be kept in sync on release.
 - The plugin is installed via the official `claude plugin` CLI as a local "directory" marketplace. `src/adapter-assets/claude-code/.claude-plugin/marketplace.json` declares the `neuroplast-local` marketplace (the `claude-code/` directory is its root; the plugin is referenced via `source: "./plugin"`). `install-plugin.js` runs `claude plugin marketplace add <dir>` then `claude plugin install neuroplast@neuroplast-local`. Claude Code caches plugin content at install time; `claude plugin update` picks up edits only across a version bump, so same-version content edits require uninstall+reinstall to refresh the cache.
 - Those adapter bootstrap assets now also carry additive success-oriented response-shape guidance for planner and execution agents.

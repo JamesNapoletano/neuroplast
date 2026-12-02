@@ -25,7 +25,7 @@ Document the current evidence boundary for Neuroplast interaction routing and pr
 These paths are aligned to the same routing contract, but they are not yet maintained as independently rerun proof paths.
 
 ### Copy/Paste-Ready Bootstrap Assets
-- Codex now has a destination-like `neuroplast/adapter-assets/codex/AGENTS.md` wrapper.
+- The Codex project installer adds `AGENTS.md`, the three Neuroplast skills, and both custom agents into the project's Codex discovery paths. Installer smoke checks cover file placement and preservation. The full interactive routing loop remains outside this proof.
 - Claude Code now has a destination-like `neuroplast/adapter-assets/claude-code/CLAUDE.md` wrapper.
  - OpenCode now has kebab-case skill assets under `neuroplast/adapter-assets/opencode/skills/<skill-name>/SKILL.md`.
 - OpenCode now also has thin agent wrappers under `neuroplast/adapter-assets/opencode/agents/` for `neuroplast-orchestrator` and `neuroplast-planner`.
